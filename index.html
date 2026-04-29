@@ -1,0 +1,476 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dreaming of Sovereign Compute within Indigenous Communities</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F2EFE9; --surface: #FDFCFA; --ink: #1C1A16; --ink-muted: #5A5750;
+  --ink-faint: #9A9690; --rule: #D4D0C8; --land-fill: #DAEEE6;
+  --land-stroke: #0E6050; --land-ink: #074038; --land-sub: #0E6050;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--ink); min-height: 100vh; font-size: 14px; line-height: 1.6; }
+.page { max-width: 1040px; margin: 0 auto; padding: 48px 32px 80px; }
+.masthead { margin-bottom: 36px; }
+.masthead-eyebrow { font-family: 'DM Mono', monospace; font-size: 10px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 8px; }
+.masthead h1 { font-family: 'DM Serif Display', serif; font-size: 32px; font-weight: 400; color: var(--ink); line-height: 1.2; margin-bottom: 10px; }
+.masthead h1 em { font-style: italic; color: var(--land-ink); }
+.masthead p { font-size: 14px; color: var(--ink-muted); max-width: 560px; line-height: 1.7; font-weight: 300; }
+.hint { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: .08em; color: var(--ink-faint); margin-bottom: 8px; text-transform: uppercase; }
+.diagram-wrap { position: relative; border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; background: var(--surface); }
+.diagram-wrap svg { display: block; width: 100%; }
+.stratum-hit { cursor: pointer; transition: opacity .12s; }
+.stratum-hit:hover { opacity: .82; }
+
+.detail-panel { display: none; border-top: 1px solid var(--rule); background: var(--surface); }
+.detail-panel.active { display: block; }
+.detail-header { padding: 20px 24px 16px; border-bottom: 1px solid var(--rule); display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.detail-layer-name { font-family: 'DM Serif Display', serif; font-size: 22px; font-weight: 400; margin-bottom: 5px; }
+.detail-tech { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--ink-muted); line-height: 1.6; }
+.back-btn { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); cursor: pointer; border: 1px solid var(--rule); padding: 6px 12px; border-radius: 2px; white-space: nowrap; background: none; transition: color .12s, border-color .12s; flex-shrink: 0; margin-top: 4px; }
+.back-btn:hover { color: var(--ink); border-color: var(--ink-muted); }
+.detail-row { display: grid; grid-template-columns: 200px 1fr; border-bottom: 1px solid var(--rule); font-size: 13px; }
+.detail-row:last-child { border-bottom: none; }
+.detail-field { padding: 14px 12px 14px 24px; font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); border-right: 1px solid var(--rule); background: var(--bg); display: flex; align-items: flex-start; padding-top: 16px; }
+.detail-val { padding: 14px 24px; color: var(--ink); line-height: 1.7; font-weight: 300; }
+
+.workshop-section { border-top: 2px solid var(--land-stroke); background: #f9fdf8; }
+.workshop-header { padding: 18px 24px 14px; border-bottom: 1px solid var(--rule); display: flex; align-items: center; gap: 10px; }
+.workshop-eyebrow { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: var(--land-stroke); font-weight: 500; }
+.workshop-title { font-family: 'DM Serif Display', serif; font-size: 17px; color: var(--land-ink); margin-top: 2px; }
+.workshop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.workshop-card { padding: 18px 24px; border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); }
+.workshop-card:nth-child(even) { border-right: none; }
+.workshop-card:nth-last-child(-n+2) { border-bottom: none; }
+.workshop-card-num { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--land-stroke); letter-spacing: .08em; margin-bottom: 6px; }
+.workshop-card-title { font-family: 'DM Serif Display', serif; font-size: 14px; color: var(--land-ink); margin-bottom: 6px; font-style: italic; }
+.workshop-card-body { font-size: 12px; color: var(--ink-muted); line-height: 1.65; font-weight: 300; }
+.workshop-card-format { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--ink-faint); margin-top: 8px; letter-spacing: .06em; text-transform: uppercase; }
+
+.footnote { margin-top: 28px; padding: 16px 20px; border-left: 2px solid var(--land-stroke); background: var(--land-fill); border-radius: 0 4px 4px 0; }
+.footnote p { font-size: 12px; color: var(--land-sub); line-height: 1.7; font-weight: 300; }
+.footnote p + p { margin-top: 6px; }
+.footnote strong { font-weight: 500; color: var(--land-ink); }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="masthead">
+    <div class="masthead-eyebrow">Sovereign Stack — framework document</div>
+    <h1>Dreaming of Sovereign Compute within <em>Indigenous Communities</em></h1>
+    <p>A geological cross-section. Click any stratum to read its full sovereignty specification and a proposed workshop series.</p>
+  </div>
+  <p class="hint">↓ surface above · bedrock below · click any stratum</p>
+  <div class="diagram-wrap">
+    <svg id="cross-section" viewBox="0 0 960 1060" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <pattern id="hatch-land" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse">
+          <path d="M0 10 L10 0" stroke="#0E6050" stroke-width="0.5" fill="none" opacity="0.2"/>
+        </pattern>
+        <pattern id="hatch-blue" x="0" y="0" width="8" height="8" patternUnits="userSpaceOnUse">
+          <path d="M0 8 L8 0" stroke="#1A5898" stroke-width="0.4" fill="none" opacity="0.15"/>
+        </pattern>
+        <pattern id="hatch-purple" x="0" y="0" width="8" height="8" patternUnits="userSpaceOnUse">
+          <path d="M0 0 L8 8" stroke="#4A44A8" stroke-width="0.4" fill="none" opacity="0.12"/>
+        </pattern>
+        <pattern id="dots-net" x="0" y="0" width="8" height="8" patternUnits="userSpaceOnUse">
+          <circle cx="4" cy="4" r="0.8" fill="#8C3C1A" opacity="0.2"/>
+        </pattern>
+      </defs>
+
+      <!-- SURFACE -->
+      <rect x="28" y="8" width="904" height="80" fill="#DAEEE6" fill-opacity="0.5"/>
+      <rect x="28" y="8" width="904" height="80" fill="url(#hatch-land)"/>
+      <path d="M28 68 Q90 62 140 66 Q200 70 260 60 Q320 50 390 56 Q460 62 520 52 Q580 42 640 48 Q700 54 760 46 Q820 38 900 42 L932 88 L28 88 Z" fill="#9FE1CB" fill-opacity="0.4"/>
+      <path d="M28 68 Q90 62 140 66 Q200 70 260 60 Q320 50 390 56 Q460 62 520 52 Q580 42 640 48 Q700 54 760 46 Q820 38 900 42" fill="none" stroke="#0E6050" stroke-width="1" opacity="0.4"/>
+      <polygon points="148,88 156,72 163,78 171,62 179,70 187,56 196,66 203,52 211,62 217,70 224,88" fill="#9FE1CB" fill-opacity="0.55" stroke="#0E6050" stroke-width="0.6"/>
+      <polygon points="440,88 448,68 455,76 462,59 470,67 478,52 486,61 494,48 502,58 508,66 516,88" fill="#9FE1CB" fill-opacity="0.5" stroke="#0E6050" stroke-width="0.6"/>
+      <polygon points="700,88 708,70 715,78 722,61 730,69 738,54 746,63 754,49 762,59 768,67 776,88" fill="#9FE1CB" fill-opacity="0.45" stroke="#0E6050" stroke-width="0.6"/>
+      <text font-family="'DM Mono', monospace" font-size="9" fill="#085041" fill-opacity="0.55" x="38" y="24" letter-spacing="0.1em">SURFACE — community territory</text>
+      <text font-family="'DM Mono', monospace" font-size="8" fill="#0E6050" fill-opacity="0.4" x="38" y="38" letter-spacing="0.06em">making · gifting · ceremony · duration · optional return — outside system governance</text>
+      <rect x="28" y="8" width="904" height="80" fill="none" stroke="#0E6050" stroke-width="0.5" opacity="0.4"/>
+
+      <!-- GOVERNANCE -->
+      <g class="stratum-hit" onclick="showDetail('governance')">
+        <rect x="28" y="88" width="904" height="88" fill="#E8F2DF"/>
+        <rect x="28" y="88" width="904" height="88" fill="url(#hatch-land)" fill-opacity="0.4"/>
+        <rect x="28" y="88" width="904" height="88" fill="none" stroke="#4A7A28" stroke-width="0.5"/>
+        <text font-family="'DM Serif Display', serif" font-size="15" fill="#2A4E12" x="44" y="118">Governance</text>
+        <text font-family="'DM Mono', monospace" font-size="9" fill="#567A38" x="44" y="136">Elder council · community assembly</text>
+        <text font-family="'DM Mono', monospace" font-size="9" fill="#567A38" x="44" y="150">human &amp; nonhuman kin deliberation</text>
+        <line x1="480" y1="88" x2="480" y2="176" stroke="#4A7A28" stroke-width="0.5" opacity="0.3"/>
+        <text font-family="'DM Mono', monospace" font-size="9" fill="#4A7A28" x="496" y="112" opacity="0.8">Located</text>
+        <text font-family="'DM Sans', sans-serif" font-size="12" fill="#2A4E12" x="496" y="130" font-weight="300">Community meeting house, council chambers</text>
+        <text font-family="'DM Sans', sans-serif" font-size="12" fill="#2A4E12" x="496" y="148" font-weight="300">or designated sovereign governance space</text>
+      </g>
+
+      <!-- ACCESS PROTOCOL -->
+      <g class="stratum-hit" onclick="showDetail('access')">
+        <rect x="28" y="176" width="904" height="88" fill="#F5E8EE"/>
+        <rect x="28" y="176" width="904" height="88" fill="none" stroke="#8C3054" stroke-width="1"/>
+        <text font-family="'DM Serif Display', serif" font-size="15" fill="#5C1A32" x="44" y="206">Access protocol</text>
+        <text font-family="'DM Mono', monospace" font-size="9" fill="#8C3054" x="44" y="224">Auth system · relational standing</text>
+        <text font-family="'DM Mono', monospace" font-size="9" fill="#8C3054" x="44" y="238">assessment · audit infrastructure</text>
+        <line x1="480" y1="176" x2="480" y2="264" stroke="#8C3054" stroke-width="0.5" opacity="0.3"/>
+        <text font-family="'DM Mono', monospace" font-size="9" fill="#8C3054" x="496" y="200" opacity="0.8">Jurisdiction</text>
+        <text font-family="'DM Sans', sans-serif" font-size="12" fill="#5C1A32" x="496" y="218" font-weight="300">Tribal law — no warrant or subpoena</text>
+        <text font-family="'DM Sans', sans-serif" font-size="12" fill="#5C1A32" x="496" y="236" font-weight="300">without community deliberation</text>
+      </g>
+
+      <!-- INTERFACE -->
+      <g class="stratum-hit" onclick="showDetail('interface')">
+        <rect x="28" y="264" width="904" height="88" fill="#E8F2DF"/>
+        <rect x="28" y="264" width="904" height="88" fill="url(#hatch-land)" fill-opacity="0.3"/>
+        <rect x="28" y="264" width="904" height="88" fill="none" stroke="#4A7A28" stroke-width="0.5"/>
+        <text font-family="'DM Serif Display', serif" font-size="15" fill="#2A4E12" x="44" y="294">Interface</text>
+        <text font-family="'DM Mono', monospace" font-size="9" fill="#567A38" x="44" y="312">Frontend application · custom UX/UI</text>
+        <text font-family="'DM Mono', monospace" font-size="9" fill="#567A38" x="44" y="326">output rendering</text>
+        <line x1="480" y1="264" x2="480" y2="352" stroke="#4A7A28" stroke-width="0.5" opacity="0.3"/>
+        <text font-family="'DM Mono', monospace" font-size="9" fill="#4A7A28" x="496" y="288" opacity="0.8">Owned by</text>
+        <text font-family="'DM Sans', sans-serif" font-size="12" fill="#2A4E12" x="496" y="306" font-weight="300">Community IP · held by nation or tribal entity</text>
+        <text font-family="'DM Sans', sans-serif" font-size="12" fill="#2A4E12" x="496" y="324" font-weight="300">No platform license claim on outputs</text>
+      </g>
+
+      <!-- APPLICATION LAYER -->
+      <g class="stratum-hit" onclick="showDetail('app')">
+        <rect x="28" y="352" width="904" height="88" fill="#EAE8F8"/>
+        <rect x="28" y="352" width="904" height="88" fill="url(#hatch-purple)" fill-opacity="0.5"/>
+        <rect x="28" y="352" width="904" height="88" fill="none" stroke="#4A44A8" stroke-width="0.5"/>
+        <text font-family="'DM Serif Display', serif" font-size="15" fill="#2A2470" x="44" y="382">Application layer</text>
+        <text font-family="'DM Mono', monospace" font-size="9" fill="#4A44A8" x="44" y="400">APIs · runtime services · workflow</text>
+        <text font-family="'DM Mono', monospace" font-size="9" fill="#4A44A8" x="44" y="414">orchestration · data pipeline mgmt</text>
+        <line x1="480" y1="352" x2="480" y2="440" stroke="#4A44A8" stroke-width="0.5" opacity="0.3"/>
+        <text font-family="'DM Mono', monospace" font-size="9" fill="#4A44A8" x="496" y="376" opacity="0.8">Located</text>
+        <text font-family="'DM Sans', sans-serif" font-size="12" fill="#2A2470" x="496" y="394" font-weight="300">Sovereign compute on community territory</text>
+        <text font-family="'DM Sans', sans-serif" font-size="12" fill="#2A2470" x="496" y="412" font-weight="300">No cloud runtime · no external APIs without elder auth</text>
+      </g>
+
+      <!-- MODEL LAYER -->
+      <g class="stratum-hit" onclick="showDetail('model')">
+        <rect x="28" y="440" width="904" height="88" fill="#E0DEF6"/>
+        <rect x="28" y="440" width="904" height="88" fill="url(#hatch-purple)" fill-opacity="0.4"/>
+        <rect x="28" y="440" width="904" height="88" fill="none" stroke="#4A44A8" stroke-width="0.5"/>
+        <text font-family="'DM Serif Display', serif" font-size="15" fill="#2A2470" x="44" y="470">Model layer</text>
+        <text font-family="'DM Mono', monospace" font-size="9" fill="#4A44A8" x="44" y="488">Language models · graph embeddings</text>
+        <text font-family="'DM Mono', monospace" font-size="9" fill="#4A44A8" x="44" y="502">inference engines · training pipeline</text>
+        <line x1="480" y1="440" x2="480" y2="528" stroke="#4A44A8" stroke-width="0.5" opacity="0.3"/>
+        <text font-family="'DM Mono', monospace" font-size="9" fill="#4A44A8" x="496" y="464" opacity="0.8">Owned by</text>
+        <text font-family="'DM Sans', sans-serif" font-size="12" fill="#2A2470" x="496" y="482" font-weight="300">Community — weights as sovereign institutional asset</text>
+        <text font-family="'DM Sans', sans-serif" font-size="12" fill="#2A2470" x="496" y="500" font-weight="300">No external model APIs · no transfer learning</text>
+      </g>
+
+      <!-- DATA LAYER -->
+      <g class="stratum-hit" onclick="showDetail('data')">
+        <rect x="28" y="528" width="904" height="88" fill="#D8D6F4"/>
+        <rect x="28" y="528" width="904" height="88" fill="url(#hatch-purple)" fill-opacity="0.3"/>
+        <rect x="28" y="528" width="904" height="88" fill="none" stroke="#4A44A8" stroke-width="0.5"/>
+        <text font-family="'DM Serif Display', serif" font-size="15" fill="#2A2470" x="44" y="558">Data layer</text>
+        <text font-family="'DM Mono', monospace" font-size="9" fill="#4A44A8" x="44" y="576">Databases · versioning · provenance</text>
+        <text font-family="'DM Mono', monospace" font-size="9" fill="#4A44A8" x="44" y="590">tracking · permission metadata</text>
+        <line x1="480" y1="528" x2="480" y2="616" stroke="#4A44A8" stroke-width="0.5" opacity="0.3"/>
+        <text font-family="'DM Mono', monospace" font-size="9" fill="#4A44A8" x="496" y="552" opacity="0.8">Governance</text>
+        <text font-family="'DM Sans', sans-serif" font-size="12" fill="#2A2470" x="496" y="570" font-weight="300">Community data council · OCAP-aligned</text>
+        <text font-family="'DM Sans', sans-serif" font-size="12" fill="#2A2470" x="496" y="588" font-weight="300">Originator rights · no external read or write</text>
+      </g>
+
+      <!-- STORAGE -->
+      <g class="stratum-hit" onclick="showDetail('storage')">
+        <rect x="28" y="616" width="904" height="88" fill="#E2EEF8"/>
+        <rect x="28" y="616" width="904" height="88" fill="url(#hatch-blue)" fill-opacity="0.5"/>
+        <rect x="28" y="616" width="904" height="88" fill="none" stroke="#1A5898" stroke-width="0.5"/>
+        <text font-family="'DM Serif Display', serif" font-size="15" fill="#0A3868" x="44" y="646">Storage</text>
+        <text font-family="'DM Mono', monospace" font-size="9" fill="#1A5898" x="44" y="664">Physical drives · HDDs / SSDs / tape</text>
+        <text font-family="'DM Mono', monospace" font-size="9" fill="#1A5898" x="44" y="678">encrypted at rest · key management</text>
+        <line x1="480" y1="616" x2="480" y2="704" stroke="#1A5898" stroke-width="0.5" opacity="0.3"/>
+        <text font-family="'DM Mono', monospace" font-size="9" fill="#1A5898" x="496" y="640" opacity="0.8">Located</text>
+        <text font-family="'DM Sans', sans-serif" font-size="12" fill="#0A3868" x="496" y="658" font-weight="300">Server room on community territory</text>
+        <text font-family="'DM Sans', sans-serif" font-size="12" fill="#0A3868" x="496" y="676" font-weight="300">Specific building · physically inspectable</text>
+      </g>
+
+      <!-- COMPUTE -->
+      <g class="stratum-hit" onclick="showDetail('compute')">
+        <rect x="28" y="704" width="904" height="88" fill="#D8E8F6"/>
+        <rect x="28" y="704" width="904" height="88" fill="url(#hatch-blue)" fill-opacity="0.4"/>
+        <rect x="28" y="704" width="904" height="88" fill="none" stroke="#1A5898" stroke-width="0.5"/>
+        <text font-family="'DM Serif Display', serif" font-size="15" fill="#0A3868" x="44" y="734">Compute</text>
+        <text font-family="'DM Mono', monospace" font-size="9" fill="#1A5898" x="44" y="752">CPUs / GPUs · server racks</text>
+        <text font-family="'DM Mono', monospace" font-size="9" fill="#1A5898" x="44" y="766">power supply · cooling</text>
+        <line x1="480" y1="704" x2="480" y2="792" stroke="#1A5898" stroke-width="0.5" opacity="0.3"/>
+        <text font-family="'DM Mono', monospace" font-size="9" fill="#1A5898" x="496" y="728" opacity="0.8">Owned by</text>
+        <text font-family="'DM Sans', sans-serif" font-size="12" fill="#0A3868" x="496" y="746" font-weight="300">Community — hardware owned outright</text>
+        <text font-family="'DM Sans', sans-serif" font-size="12" fill="#0A3868" x="496" y="764" font-weight="300">No cloud · no shared tenancy · no remote admin</text>
+      </g>
+
+      <!-- NETWORK -->
+      <g class="stratum-hit" onclick="showDetail('network')">
+        <rect x="28" y="792" width="904" height="88" fill="#F5E8E2"/>
+        <rect x="28" y="792" width="904" height="88" fill="url(#dots-net)" fill-opacity="0.8"/>
+        <rect x="28" y="792" width="904" height="88" fill="none" stroke="#8C3C1A" stroke-width="0.5"/>
+        <text font-family="'DM Serif Display', serif" font-size="15" fill="#5C1E08" x="44" y="822">Network</text>
+        <text font-family="'DM Mono', monospace" font-size="9" fill="#8C3C1A" x="44" y="840">Routers / switches · cabling / fiber</text>
+        <text font-family="'DM Mono', monospace" font-size="9" fill="#8C3C1A" x="44" y="854">firewall · ISP connection</text>
+        <line x1="480" y1="792" x2="480" y2="880" stroke="#8C3C1A" stroke-width="0.5" opacity="0.3"/>
+        <text font-family="'DM Mono', monospace" font-size="9" fill="#8C3C1A" x="496" y="816" opacity="0.8">Jurisdiction</text>
+        <text font-family="'DM Sans', sans-serif" font-size="12" fill="#5C1E08" x="496" y="834" font-weight="300">Tribal law · ISP contract approved by governance</text>
+        <text font-family="'DM Sans', sans-serif" font-size="12" fill="#5C1E08" x="496" y="852" font-weight="300">Community retains right to terminate</text>
+      </g>
+
+      <!-- POWER + FACILITIES -->
+      <g class="stratum-hit" onclick="showDetail('power')">
+        <rect x="28" y="880" width="904" height="88" fill="#D8E8F6"/>
+        <rect x="28" y="880" width="904" height="88" fill="url(#hatch-blue)" fill-opacity="0.3"/>
+        <rect x="28" y="880" width="904" height="88" fill="none" stroke="#1A5898" stroke-width="0.5"/>
+        <text font-family="'DM Serif Display', serif" font-size="15" fill="#0A3868" x="44" y="910">Power + facilities</text>
+        <text font-family="'DM Mono', monospace" font-size="9" fill="#1A5898" x="44" y="928">Electricity · backup generator</text>
+        <text font-family="'DM Mono', monospace" font-size="9" fill="#1A5898" x="44" y="942">cooling systems · physical building</text>
+        <line x1="480" y1="880" x2="480" y2="968" stroke="#1A5898" stroke-width="0.5" opacity="0.3"/>
+        <text font-family="'DM Mono', monospace" font-size="9" fill="#1A5898" x="496" y="904" opacity="0.8">Located</text>
+        <text font-family="'DM Sans', sans-serif" font-size="12" fill="#0A3868" x="496" y="922" font-weight="300">Specific address on community territory</text>
+        <text font-family="'DM Sans', sans-serif" font-size="12" fill="#0A3868" x="496" y="940" font-weight="300">Locatable and physically inspectable</text>
+      </g>
+
+      <!-- LAND -->
+      <g class="stratum-hit" onclick="showDetail('land')">
+        <rect x="28" y="968" width="904" height="72" fill="#DAEEE6"/>
+        <rect x="28" y="968" width="904" height="72" fill="url(#hatch-land)" fill-opacity="0.6"/>
+        <rect x="28" y="968" width="904" height="72" fill="none" stroke="#0E6050" stroke-width="1"/>
+        <text font-family="'DM Serif Display', serif" font-size="15" fill="#074038" x="44" y="998">Land + territorial jurisdiction</text>
+        <text font-family="'DM Mono', monospace" font-size="9" fill="#0E6050" x="44" y="1016">GPS coordinates · parcel number · treaty / land title · tribal sovereignty</text>
+        <line x1="480" y1="968" x2="480" y2="1040" stroke="#0E6050" stroke-width="0.5" opacity="0.3"/>
+        <text font-family="'DM Serif Display', serif" font-size="13" fill="#074038" x="496" y="994" font-style="italic">Bedrock</text>
+        <text font-family="'DM Sans', sans-serif" font-size="12" fill="#074038" x="496" y="1012" font-weight="400">Without this layer all sovereignty claims above are partial.</text>
+        <text font-family="'DM Sans', sans-serif" font-size="11" fill="#0E6050" x="496" y="1030" font-weight="300" font-style="italic">Digital sovereignty is only as real as the land it runs on.</text>
+      </g>
+      <rect x="28" y="1040" width="904" height="12" fill="#0E6050" fill-opacity="0.04"/>
+    </svg>
+
+    <!-- DETAIL PANEL -->
+    <div class="detail-panel" id="detail-panel">
+      <div class="detail-header">
+        <div>
+          <div class="detail-layer-name" id="d-name"></div>
+          <div class="detail-tech" id="d-tech"></div>
+        </div>
+        <button class="back-btn" onclick="closeDetail()">↑ back to section</button>
+      </div>
+      <div>
+        <div class="detail-row"><div class="detail-field">What it is + sovereignty requirement</div><div class="detail-val" id="d-what"></div></div>
+        <div class="detail-row"><div class="detail-field">Owned by</div><div class="detail-val" id="d-owned"></div></div>
+        <div class="detail-row"><div class="detail-field">Physically located</div><div class="detail-val" id="d-located"></div></div>
+        <div class="detail-row"><div class="detail-field">Jurisdiction</div><div class="detail-val" id="d-jurisdiction"></div></div>
+      </div>
+
+      <!-- WORKSHOP SECTION -->
+      <div class="workshop-section">
+        <div class="workshop-header">
+          <div>
+            <div class="workshop-eyebrow">Abundant Intelligences · workshop series</div>
+            <div class="workshop-title" id="w-title"></div>
+          </div>
+        </div>
+        <div class="workshop-grid" id="w-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footnote" style="margin-top:28px">
+    <p><strong>Top to bottom:</strong> Each layer must be owned, located on territory, and governed by community before the layers above it can be sovereign.</p>
+    <p><strong>Diagnostic:</strong> If any layer answers "third party," "cloud," or "off-territory" — sovereignty at that layer is not yet achieved.</p>
+    <p><strong>How does your research project achieve sovereignty in computational research?</strong> For each layer, answer: <em>Who owns it? Where is it physically located? Whose law governs it? Who controls access?</em></p>
+  </div>
+</div>
+
+<script>
+const DATA = {
+  governance: {
+    name: "Governance", tech: "Elder council, community assembly, approval systems, deliberation with human and nonhuman kin",
+    what: "Policy, compliance review, and power to suspend or revoke any layer. All consequential decisions require deliberation by recognized community authority — including relations with nonhuman kin. No algorithmic governance permitted at any layer. Governance is accountable to the broader community assembly — not to the technical team.",
+    owned: "Community — nation or tribal entity as legal governing body",
+    located: "Community meeting house, council chambers, or designated sovereign governance space",
+    jurisdiction: "Tribal law and community constitution — supreme over all layers below",
+    workshopTitle: "Governing intelligence — structures of deliberation",
+    workshops: [
+      { num: "01", title: "Who decides here?", body: "A facilitated mapping of existing governance structures and where AI decision-points might intersect. Communities articulate their own deliberative authority before any technical system is introduced.", format: "2-day on-territory intensive" },
+      { num: "02", title: "Nonhuman kin as stakeholder", body: "Developing protocols for how river systems, animal nations, and ancestral presences are brought into computational governance. Drawing on existing relational frameworks within each nation.", format: "Half-day ceremony + discussion" },
+      { num: "03", title: "Veto by design", body: "Technical workshop on building suspension and revocation mechanisms into any AI system — so that governance authority over the stack is real, not decorative.", format: "1-day technical seminar" },
+      { num: "04", title: "Beyond consent forms", body: "Rewriting the language of AI ethics review through Indigenous legal and relational frameworks. Produces community-authored governance documents.", format: "3-session writing workshop" }
+    ]
+  },
+  access: {
+    name: "Access protocol", tech: "Auth system, permission framework, audit infrastructure, relational standing assessment",
+    what: "Culturally grounded assessment of relational standing. Entry earned through relation — not username and password. Access decisions made by designated human authority — never by algorithm. Credentials revocable at any time without explanation owed.",
+    owned: "Elders / council / community protocol authority",
+    located: "Runs on sovereign compute hardware within territorial boundary",
+    jurisdiction: "Tribal law — no warrant or subpoena response without community deliberation",
+    workshopTitle: "Relation before access — protocols of entry",
+    workshops: [
+      { num: "01", title: "Mapping who belongs", body: "Communities map relational categories — kin, researcher, ally, visitor, outsider — and translate these into computational permission frameworks that honour existing protocol.", format: "2-day facilitated mapping" },
+      { num: "02", title: "Designing for refusal", body: "Building the right to say no into system architecture. Participants prototype access screens and audit logs that make refusal easy, traceable, and final.", format: "1-day prototyping lab" },
+      { num: "03", title: "The subpoena scenario", body: "Tabletop exercise: what happens when external law enforcement requests data? Communities rehearse their response pathways and document their standing protocols before a crisis occurs.", format: "Half-day scenario workshop" },
+      { num: "04", title: "Credentialing by relation", body: "Designing relational standing assessment systems — drawing on existing community knowledge about who is trusted, under what conditions, and for how long.", format: "2-session design sprint" }
+    ]
+  },
+  interface: {
+    name: "Interface", tech: "Frontend application, custom UX/UI, output rendering",
+    what: "Community-built. No third-party analytics, tracking scripts, or behavioral data collection. Community retains all intellectual property rights over interface design and outputs. No platform license claim on outputs.",
+    owned: "Community IP held by nation or tribal entity",
+    located: "Served from sovereign server hardware on community territory — no cloud hosting",
+    jurisdiction: "Tribal law — community IP framework governs all outputs",
+    workshopTitle: "Seeing ourselves — building Indigenous interface",
+    workshops: [
+      { num: "01", title: "What does it look like?", body: "Visual design workshop exploring what sovereign AI interfaces look like when they are made by and for Indigenous communities — not adapted from settler platforms. Produces working prototypes.", format: "3-day design intensive" },
+      { num: "02", title: "Language first", body: "Centering Indigenous language in interface design — not as a translation layer over English but as the primary logic of navigation and meaning. Includes keyboard and input tool development.", format: "2-day language lab" },
+      { num: "03", title: "No tracking by default", body: "Technical walkthrough of how to audit an interface for hidden data collection — analytics scripts, CDN calls, behavioral logging — and remove or block them.", format: "1-day technical audit" },
+      { num: "04", title: "IP by design", body: "Legal and technical workshop on embedding community IP assertions into interface outputs — watermarks, metadata, license language — so that ownership travels with the work.", format: "Half-day legal + tech session" }
+    ]
+  },
+  app: {
+    name: "Application layer", tech: "APIs, runtime services, workflow orchestration, data pipeline management",
+    what: "Executes community-defined relational logic. No external API calls without elder authorization. All application logic versioned and audited. Open source dependencies reviewed and approved by community data council before deployment.",
+    owned: "Community — open source or community-built software",
+    located: "Runs on sovereign compute servers on community territory — no cloud runtime",
+    jurisdiction: "Tribal law — community software licensing policy",
+    workshopTitle: "Relational logic — building applications that think like the community",
+    workshops: [
+      { num: "01", title: "Mapping the workflow", body: "Non-technical facilitation helping communities articulate their existing knowledge workflows — how information moves, who authorizes each step — as the design brief for a sovereign application.", format: "1-day facilitated mapping" },
+      { num: "02", title: "Open source audit", body: "Reviewing candidate open source tools for hidden telemetry, external dependencies, and licensing terms that conflict with community sovereignty. Builds internal audit capacity.", format: "2-day technical intensive" },
+      { num: "03", title: "No cloud by default", body: "Hands-on workshop migrating a simple application from cloud-hosted to on-territory hardware. Participants leave with working sovereign infrastructure.", format: "3-day build lab" },
+      { num: "04", title: "Elder authorization in code", body: "Designing approval workflows that require human authorization before external API calls — so that the application cannot exfiltrate data without community consent.", format: "1-day technical design session" }
+    ]
+  },
+  model: {
+    name: "Model layer", tech: "Language models, graph embeddings, inference engines, training pipeline",
+    what: "Small-parameter models trained exclusively on community-curated corpora. Model weights are community property held as a sovereign asset. No external model APIs, no transfer learning from third-party models.",
+    owned: "Community — weights held as sovereign institutional asset",
+    located: "Trained and hosted on sovereign compute hardware on community territory",
+    jurisdiction: "Tribal law — community data governance protocol governs training and inference",
+    workshopTitle: "Dreaming the model — training AI on community terms",
+    workshops: [
+      { num: "01", title: "What should the model know?", body: "Community-led curation of training corpus — what knowledge is appropriate for the model, in what form, under what conditions. Produces a community corpus policy before any training begins.", format: "2-day facilitated curation" },
+      { num: "02", title: "Small models, big sovereignty", body: "Technical introduction to small language models that can run on community hardware — Mistral, Llama-class models — and the tradeoffs between capability and sovereignty.", format: "1-day technical seminar" },
+      { num: "03", title: "Weights as heritage asset", body: "Legal and institutional workshop on holding model weights as a sovereign cultural asset — what that means in practice, who has custody, and what protections exist.", format: "Half-day legal workshop" },
+      { num: "04", title: "Red lines for training", body: "Articulating what the model must never learn — sacred knowledge, ceremonial language, restricted lineage information — and building technical enforcement of those red lines.", format: "2-session protocol design" }
+    ]
+  },
+  data: {
+    name: "Data layer", tech: "Databases, versioning systems, provenance tracking, permission metadata",
+    what: "Community knowledge archive as a governed relational system. Every record carries provenance, permission status, and originator rights metadata. OCAP-aligned. No external read or write access under any condition.",
+    owned: "Community data council — governed by originator rights",
+    located: "On sovereign storage hardware on community territory — no cloud replication without community authorization",
+    jurisdiction: "Tribal law, OCAP principles — community data constitution",
+    workshopTitle: "OCAP in practice — building the data council",
+    workshops: [
+      { num: "01", title: "Writing your data constitution", body: "Facilitated workshop producing a community data constitution — who owns what, under what conditions, with what restrictions. Draws on OCAP, CARE, and existing Indigenous data frameworks.", format: "2-day writing intensive" },
+      { num: "02", title: "Provenance by default", body: "Technical workshop on tagging every data record with originator, permission level, and access conditions — so that the database itself enforces community protocol.", format: "1-day technical lab" },
+      { num: "03", title: "Building the data council", body: "Governance design workshop establishing a community data council — who sits on it, how it makes decisions, what authority it holds over researchers and external requests.", format: "Half-day governance design" },
+      { num: "04", title: "No means no — permanently", body: "Technical and legal workshop on building irreversible data deletion — so that when a community withdraws consent, the data is fully removed from every layer of the stack.", format: "1-day technical + legal session" }
+    ]
+  },
+  storage: {
+    name: "Storage", tech: "Physical drives and media, HDDs / SSDs / tape, encrypted at rest, key management system",
+    what: "Physical storage media in community-owned racks. All encryption keys held by community with no third-party key custody. No data replication to external servers without community authorization.",
+    owned: "Community — hardware purchased or leased under community-defined terms",
+    located: "Server room on community territory — specific building, specific address, physically inspectable",
+    jurisdiction: "Tribal law — land jurisdiction of physical site governs all access requests",
+    workshopTitle: "The physical archive — community-held storage",
+    workshops: [
+      { num: "01", title: "Where does it live?", body: "Site assessment and planning workshop for locating a community server room — power requirements, climate control, physical security, and who has the key. Outputs a facility brief.", format: "1-day site workshop" },
+      { num: "02", title: "Holding your own keys", body: "Technical workshop on encryption key management — generating, storing, and rotating keys without any third-party custody. Participants leave with working key management setup.", format: "2-day technical intensive" },
+      { num: "03", title: "Tape as long memory", body: "Introduction to archival tape storage as a sovereignty-compatible long-term archive — physical, durable, and not dependent on any cloud service. Framed alongside traditional archival practices.", format: "1-day archival workshop" },
+      { num: "04", title: "What happens when it breaks?", body: "Disaster planning workshop — hardware failure, flood, fire, theft — and building community capacity to recover without depending on external technical support.", format: "Half-day resilience planning" }
+    ]
+  },
+  compute: {
+    name: "Compute", tech: "CPUs / GPUs, server racks, power supply, cooling",
+    what: "Physical hardware running all stack processes. No cloud compute. No shared tenancy. Dedicated sovereign hardware owned and maintained by community. Hardware lifecycle governed by community policy.",
+    owned: "Community — hardware owned outright as institutional asset",
+    located: "Server room on community territory — specific building, specific address",
+    jurisdiction: "Tribal law — land jurisdiction of physical site",
+    workshopTitle: "Iron on the land — sovereign hardware",
+    workshops: [
+      { num: "01", title: "Buying the hardware", body: "Practical workshop on hardware procurement — what to buy, from whom, under what terms — to avoid vendor lock-in and ensure community ownership from day one. Includes a community procurement policy template.", format: "1-day procurement workshop" },
+      { num: "02", title: "Building the server room", body: "Hands-on build workshop setting up a basic sovereign server rack — hardware assembly, OS installation, network configuration — using community members as the technical workforce.", format: "3-day build intensive" },
+      { num: "03", title: "Training community technicians", body: "Multi-session technical training program developing Indigenous system administrators who can maintain, repair, and expand community compute infrastructure without external dependency.", format: "6-week training program" },
+      { num: "04", title: "GPU access without cloud", body: "Workshop exploring cooperative GPU access models — shared hardware pools between sovereign communities — that provide AI compute capacity without cloud dependency.", format: "1-day cooperative design session" }
+    ]
+  },
+  network: {
+    name: "Network", tech: "Routers / switches, cabling / fiber, firewall, ISP connection",
+    what: "Physically sovereign routing infrastructure. Firewall under community control. ISP contract reviewed and approved by governance layer — community retains right to terminate without penalty.",
+    owned: "Community-owned routing hardware — ISP contract under community terms",
+    located: "Server room and network perimeter on community territory",
+    jurisdiction: "Tribal law — ISP agreement governed by community law",
+    workshopTitle: "The sovereign pipe — networks under community control",
+    workshops: [
+      { num: "01", title: "Reading your ISP contract", body: "Legal literacy workshop parsing ISP service agreements for surveillance clauses, data retention requirements, and law enforcement cooperation terms. Communities annotate and renegotiate.", format: "1-day legal workshop" },
+      { num: "02", title: "Building community mesh", body: "Technical introduction to community mesh networking — LoRa, WiFi mesh, and community-owned fiber — as alternatives or supplements to commercial ISP dependency.", format: "2-day technical workshop" },
+      { num: "03", title: "Firewall as sovereignty", body: "Hands-on workshop configuring community firewalls to block unauthorized outbound connections, log all traffic, and enforce data sovereignty at the network perimeter.", format: "1-day technical lab" },
+      { num: "04", title: "The right to disconnect", body: "Planning workshop for what happens when the community chooses to disconnect from external networks — emergency protocols, internal-only operation, and the governance process for that decision.", format: "Half-day governance design" }
+    ]
+  },
+  power: {
+    name: "Power + facilities", tech: "Electricity supply, backup generator, cooling systems, physical building",
+    what: "Reliable power for continuous operation — backup generator on site. Climate-controlled server room with physical security. Power supply interruption cannot be used as a point of external leverage.",
+    owned: "Community-owned or community-leased building on community land",
+    located: "Specific building at specific address on community territory — locatable and physically inspectable",
+    jurisdiction: "Tribal land law, building code under community authority",
+    workshopTitle: "Power as sovereignty — energy infrastructure for compute",
+    workshops: [
+      { num: "01", title: "Energy audit for compute", body: "Calculating the actual power requirements for a sovereign AI stack — servers, cooling, networking — and mapping existing community energy infrastructure against those requirements.", format: "1-day technical planning" },
+      { num: "02", title: "Solar + battery for servers", body: "Hands-on workshop designing off-grid or hybrid solar power systems for community server infrastructure — reducing grid dependency as a sovereignty measure.", format: "2-day energy design lab" },
+      { num: "03", title: "Physical security protocols", body: "Designing physical security for the facility — access logs, camera policy, who has keys, how entry is authorized — through a community governance lens rather than a corporate security model.", format: "Half-day protocol design" },
+      { num: "04", title: "Building as archive", body: "Exploring the relationship between the physical facility and the community's knowledge traditions — what it means to house a digital archive in a building on sovereign land.", format: "1-day reflective workshop" }
+    ]
+  },
+  land: {
+    name: "Land + territorial jurisdiction", tech: "GPS coordinates, parcel number, legal land description, treaty / land title",
+    what: "The physical parcel of Indigenous territory on which the entire stack sits. Tribal land authority determines what can be built, accessed, and operated. Without this layer all sovereignty claims above are partial.",
+    owned: "Nation or tribe as land authority — held under recognized sovereignty claim",
+    located: "GPS coordinates, legal parcel description, physical address — specific and locatable",
+    jurisdiction: "Treaty rights, tribal sovereignty, federal recognition, Indigenous land rights frameworks",
+    workshopTitle: "The land underneath — territory as technical foundation",
+    workshops: [
+      { num: "01", title: "Mapping the stack to the land", body: "Grounding exercise connecting every layer of the sovereign stack to a specific location on community territory — making the abstract technical visible as a physical place.", format: "Half-day mapping workshop" },
+      { num: "02", title: "Treaty and technology", body: "Legal workshop examining how existing treaty rights, land agreements, and sovereignty claims apply to digital infrastructure — and what protections they do and do not provide.", format: "1-day legal seminar" },
+      { num: "03", title: "Whose jurisdiction governs the server?", body: "Comparative workshop with Indigenous researchers from multiple nations examining how different legal frameworks — federal recognition, inherent sovereignty, international law — shape digital infrastructure rights.", format: "2-day comparative seminar" },
+      { num: "04", title: "Land as first protocol", body: "Reflective closing workshop across the full series — returning to the question of what it means to root computational sovereignty in land, place, and relation rather than in technical specification alone.", format: "1-day ceremonial closing" }
+    ]
+  }
+};
+
+function showDetail(id) {
+  const d = DATA[id];
+  if (!d) return;
+  document.getElementById('d-name').textContent = d.name;
+  document.getElementById('d-tech').textContent = d.tech;
+  document.getElementById('d-what').textContent = d.what;
+  document.getElementById('d-owned').textContent = d.owned;
+  document.getElementById('d-located').textContent = d.located;
+  document.getElementById('d-jurisdiction').textContent = d.jurisdiction;
+  document.getElementById('w-title').textContent = d.workshopTitle;
+  const grid = document.getElementById('w-grid');
+  grid.innerHTML = d.workshops.map(w => `
+    <div class="workshop-card">
+      <div class="workshop-card-num">Workshop ${w.num}</div>
+      <div class="workshop-card-title">${w.title}</div>
+      <div class="workshop-card-body">${w.body}</div>
+      <div class="workshop-card-format">${w.format}</div>
+    </div>
+  `).join('');
+  const panel = document.getElementById('detail-panel');
+  panel.classList.add('active');
+  setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+}
+
+function closeDetail() {
+  document.getElementById('detail-panel').classList.remove('active');
+  document.querySelector('.diagram-wrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+</script>
+</body>
+</html>
